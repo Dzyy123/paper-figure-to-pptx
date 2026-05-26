@@ -111,11 +111,10 @@ lxml>=4.9
 
 ## 60-second quickstart
 
-Build all three example figures:
+Build both example figures:
 
 ```bash
 python examples/01_three_panel_framework/build_figure.py
-python examples/02_method_with_icons/build_figure.py
 python examples/03_hybrid_chroma_key/build_figure.py
 ```
 
@@ -139,21 +138,6 @@ recolour, move, group, or copy out to your slide deck.
 embedded mini-plot with thresholds, and a dozen italic-with-subscript
 labels. Single ~700-line script. **This is the cleanest example of every
 helper function in the library** — copy it as a starting point.
-
-### 2 · Multi-Panel Method Figure with Custom Icons
-
-[`examples/02_method_with_icons/`](examples/02_method_with_icons/)
-
-<p align="center">
-  <img src="examples/02_method_with_icons/preview.png" width="780"
-       alt="Multi-panel method figure preview">
-</p>
-
-Adds three custom mini-icons drawn from PPT primitives (a pendulum, a
-water-flow diagram, a circuit), pill-shaped label tags, a scatter plot
-with triangular colored regions, and norm/superscript heavy formulas
-(`h^(k)_l`, `‖·‖_F`). Demonstrates that quite ornate figures are within
-reach without ever leaving Python.
 
 ### 3 · Hybrid Mode — **chroma-key + vector** ★
 

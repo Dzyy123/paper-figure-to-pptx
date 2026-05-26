@@ -324,7 +324,7 @@ feather=0.6, dilation=2` works on the first try.
 |---|---|
 | Network diagram, architecture diagram, pipeline | ✅ Ideal |
 | State machine, decision tree, CPDAG / PAG-style node-and-edge graphs | ✅ Ideal |
-| Multi-panel framework figure for a paper | ✅ Ideal (see examples 01 and 02) |
+| Multi-panel framework figure for a paper | ✅ Ideal (see example 01) |
 | Framework figure with cartoons / icons | ✅ Ideal (use hybrid mode — see example 03) |
 | Math-heavy formulas with subscripts / superscripts / norms | ✅ Ideal (multi-run + baseline) |
 | Plots (line, bar, heatmap, big scatter) | ❌ Use matplotlib → embed PDF |
@@ -347,21 +347,7 @@ helper-library template.** It contains:
 - Math subscripts, Greek letters, special symbols (↔, ○, ✓, ε, δ, Λ)
   done correctly.
 
-## Reference implementation 2 (more complex pure vector, 4 panels + icons + scatter)
-
-[`examples/02_method_with_icons/build_figure.py`](examples/02_method_with_icons/build_figure.py)
-— a 4-panel method figure. New primitives demonstrated:
-
-- `draw_pendulum` / `draw_water_flow` / `draw_circuit` — small vector
-  icons assembled from the most basic line / oval primitives.
-- `add_label_pill` — pill-shaped little tags.
-- `add_freeform_triangle` — filled triangular regions for the
-  three-region background of the scatter plot.
-- A 30-point scatter with two diagonals — drawn directly as connectors +
-  small ovals, no matplotlib.
-- Norm symbols `‖·‖_F`, superscripts `^(k)`, complex inline expressions.
-
-## Reference implementation 3 (hybrid mode, chroma-key + add_picture)
+## Reference implementation 2 (hybrid mode, chroma-key + add_picture)
 
 [`examples/03_hybrid_chroma_key/extract_cutout.py`](examples/03_hybrid_chroma_key/extract_cutout.py)
 — chroma-keys two cartoon icons out of a source figure into transparent
