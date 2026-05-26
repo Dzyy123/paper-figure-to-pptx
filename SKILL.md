@@ -92,7 +92,7 @@ nodes = {
 ## Step 3 — Scaffolding (start from a working example)
 
 The canonical helper library lives in
-[`examples/01_saaq_framework/make_saaq_framework.py`](examples/01_saaq_framework/make_saaq_framework.py).
+[`examples/01_three_panel_framework/build_figure.py`](examples/01_three_panel_framework/build_figure.py).
 For a new figure, **copy that script** and rewrite only the body of
 `build()`. The helpers cover ~95 % of what you need.
 
@@ -324,8 +324,8 @@ feather=0.6, dilation=2` works on the first try.
 |---|---|
 | Network diagram, architecture diagram, pipeline | ✅ Ideal |
 | State machine, decision tree, CPDAG / PAG-style node-and-edge graphs | ✅ Ideal |
-| Multi-panel framework figure for a paper | ✅ Ideal (see SAAQ / CIP examples) |
-| Framework figure with cartoons / icons | ✅ Ideal (use hybrid mode — see Noisy Oracle example) |
+| Multi-panel framework figure for a paper | ✅ Ideal (see examples 01 and 02) |
+| Framework figure with cartoons / icons | ✅ Ideal (use hybrid mode — see example 03) |
 | Math-heavy formulas with subscripts / superscripts / norms | ✅ Ideal (multi-run + baseline) |
 | Plots (line, bar, heatmap, big scatter) | ❌ Use matplotlib → embed PDF |
 | Real photographs, complex gradient backgrounds | ⚠️ Use hybrid mode + `rembg`, or just don't |
@@ -333,27 +333,28 @@ feather=0.6, dilation=2` works on the first try.
 
 ## Reference implementation 1 (pure vector)
 
-[`examples/01_saaq_framework/make_saaq_framework.py`](examples/01_saaq_framework/make_saaq_framework.py)
-— complete 3-panel framework figure. **Use it as the helper-library
-template.** It contains:
+[`examples/01_three_panel_framework/build_figure.py`](examples/01_three_panel_framework/build_figure.py)
+— complete 3-panel method-framework figure. **Use it as the
+helper-library template.** It contains:
 
 - Palette constants.
 - `_set_dash` / `_set_arrow` / `_set_baseline` OOXML helpers.
 - `add_panel` / `add_node` / `add_edge` / `add_circle_edge` / `add_text` /
   `add_runs`.
 - Inter-panel arrows and small italic labels.
-- An SPRT mini-plot (axes + double-dashed thresholds + line + check mark).
+- An SPRT-style mini-plot (axes + double-dashed thresholds + line +
+  check mark).
 - Math subscripts, Greek letters, special symbols (↔, ○, ✓, ε, δ, Λ)
   done correctly.
 
 ## Reference implementation 2 (more complex pure vector, 4 panels + icons + scatter)
 
-[`examples/02_cip_framework/make_cip.py`](examples/02_cip_framework/make_cip.py)
-— a 4-panel "CIP" method figure. New primitives demonstrated:
+[`examples/02_method_with_icons/build_figure.py`](examples/02_method_with_icons/build_figure.py)
+— a 4-panel method figure. New primitives demonstrated:
 
 - `draw_pendulum` / `draw_water_flow` / `draw_circuit` — small vector
   icons assembled from the most basic line / oval primitives.
-- `add_label_pill` — pill-shaped little tags (`vis_mid`, `llm_early`, …).
+- `add_label_pill` — pill-shaped little tags.
 - `add_freeform_triangle` — filled triangular regions for the
   three-region background of the scatter plot.
 - A 30-point scatter with two diagonals — drawn directly as connectors +
@@ -362,14 +363,13 @@ template.** It contains:
 
 ## Reference implementation 3 (hybrid mode, chroma-key + add_picture)
 
-[`examples/03_noisy_oracle_hybrid/extract_robot.py`](examples/03_noisy_oracle_hybrid/extract_robot.py)
-— chroma-keys two cartoon robots out of a paper figure into transparent
+[`examples/03_hybrid_chroma_key/extract_cutout.py`](examples/03_hybrid_chroma_key/extract_cutout.py)
+— chroma-keys two cartoon icons out of a source figure into transparent
 PNGs. Exposes `chroma_key_cutout(...)`: ROI + background sample box +
 threshold + feather + connected-component filter, all in one call.
 
-[`examples/03_noisy_oracle_hybrid/make_oracle.py`](examples/03_noisy_oracle_hybrid/make_oracle.py)
-— uses the extracted robot PNGs to recreate the *Noisy Oracle Models for
-Causal Orientation* figure, showing `add_picture` and vector elements
-(hexagonal causal graphs, dashed arrows, coloured edges, ε formulas)
-coexisting in a single slide. **This is the end-to-end hybrid-mode
-example.**
+[`examples/03_hybrid_chroma_key/build_figure.py`](examples/03_hybrid_chroma_key/build_figure.py)
+— uses the extracted cutout PNGs to build a 2-panel hybrid figure,
+showing `add_picture` and vector elements (hexagonal causal graphs,
+dashed arrows, coloured edges, ε formulas) coexisting in a single
+slide. **This is the end-to-end hybrid-mode example.**

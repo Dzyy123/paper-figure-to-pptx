@@ -1,5 +1,5 @@
 """
-Recreate the "SAAQ Framework" figure as an editable .pptx using python-pptx.
+Build a 3-panel method-framework figure as an editable .pptx using python-pptx.
 
 Layout (16:9 slide, 13.333" x 7.5"):
 - Top title bar
@@ -9,9 +9,9 @@ Layout (16:9 slide, 13.333" x 7.5"):
 - Bottom italic caption
 
 Run:
-    python make_saaq_framework_pptx.py
+    python build_figure.py
 Output:
-    saaq_framework.pptx  (same directory)
+    figure.pptx  (same directory)
 """
 
 from __future__ import annotations
@@ -246,7 +246,7 @@ def build():
 
     # Title --------------------------------------------------------------
     add_text(slide, 0.20, 0.06, 12.95, 0.55,
-             "SAAQ Framework: A Unified Pipeline for CPDAG and PAG Orientation",
+             "A Unified Pipeline for CPDAG and PAG Orientation",
              size=22, bold=True, align="center", anchor="middle", font=SERIF)
 
     # Panel geometry -----------------------------------------------------
@@ -547,7 +547,7 @@ def build():
     # ============================================================
     add_runs(slide, 0.30, PANEL_Y + PANEL_H + 0.16, 12.75, 0.70,
              [
-                 {"t": "SAAQ", "bold": True, "italic": True, "font": SERIF},
+                 {"t": "This pipeline", "bold": True, "italic": True, "font": SERIF},
                  {"t": " is a single calibrated algorithm: it always runs Phase-1 "
                        "calibration, then iteratively selects high-score marks "
                        "(min-reach × calibration) and resolves them via SPRT. BSC "
@@ -559,7 +559,7 @@ def build():
              ],
              size=10, align="center", anchor="top")
 
-    out = Path(__file__).parent / "saaq_framework.pptx"
+    out = Path(__file__).parent / "figure.pptx"
     prs.save(str(out))
     print(f"saved: {out}")
     return out

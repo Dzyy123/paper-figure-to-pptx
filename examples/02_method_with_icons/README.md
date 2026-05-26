@@ -1,10 +1,11 @@
-# Example 02 — CIP Framework (complex pure vector)
+# Example 02 — Multi-Panel Method Figure with Custom Icons
 
-4-panel method figure for the *CIP* approach, recreated as PPT
-primitives.
+A 4-panel method figure recreated as PPT primitives. Demonstrates custom
+vector icons, pill-shaped label tags, filled triangular regions, and a
+30-point scatter plot — all drawn directly in PPT without matplotlib.
 
 <p align="center">
-  <img src="preview.png" width="780" alt="CIP Framework preview">
+  <img src="preview.png" width="780" alt="Multi-panel method figure preview">
 </p>
 
 ## What this example demonstrates
@@ -29,15 +30,15 @@ Building on Example 01's helpers, this script adds:
 ## Run it
 
 ```bash
-python make_cip.py
+python build_figure.py
 ```
 
-Output: `cip_method.pptx` next to the script.
+Output: `figure.pptx` next to the script.
 
 ## Files
 
 | File | Description |
 |---|---|
-| `make_cip.py` | The generator script. |
-| `cip_method.pptx` | The generated, editable PPTX. |
+| `build_figure.py` | The generator script. |
+| `figure.pptx` | The generated, editable PPTX. |
 | `preview.png` | A QuickLook snapshot used in the project README. |

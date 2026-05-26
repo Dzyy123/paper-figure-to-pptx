@@ -1,10 +1,10 @@
 """
-Demo: replicate the "Noisy Oracle Models for Causal Orientation" figure
-using the cartoon robot PNGs extracted by extract_robot.py.
+Build a 2-panel hybrid-mode figure that combines vector causal-graph
+diagrams with chroma-keyed cartoon cutouts (produced by extract_cutout.py).
 
 Demonstrates that the figure-to-pptx workflow can hybrid-mix:
   - native pptx vector shapes (panels, nodes, edges, text, math)
-  - bitmap cutouts embedded via add_picture (the Oracle robot)
+  - bitmap cutouts embedded via add_picture
 
 The result is still editable in WPS / PowerPoint / Keynote.
 """
@@ -41,7 +41,7 @@ SERIF = "Cambria"
 SANS = "Calibri"
 
 
-# ---- OOXML helpers (same as saaq / cip skill) ----
+# ---- OOXML helpers (same as the other examples) ----
 def _ln(line_shape):
     spPr = line_shape._element.spPr
     ln = spPr.find(qn("a:ln"))
@@ -193,7 +193,7 @@ def build():
 
     # title
     add_text(slide, 0.20, 0.05, 12.95, 0.55,
-             "Noisy Oracle Models for Causal Orientation",
+             "Causal Orientation under Uniform vs. Heterogeneous Noise",
              size=22, bold=True, font=SERIF)
 
     # panels
@@ -218,15 +218,15 @@ def build():
              size=16, align="center")
 
     here = Path(__file__).parent
-    robot_a = here / "oracle_robot_a.png"
-    robot_b = here / "oracle_robot_b.png"
-    if not robot_a.exists() or not robot_b.exists():
-        sys.exit("missing oracle_robot_*.png — run extract_robot.py first")
+    cutout_a = here / "cutout_a.png"
+    cutout_b = here / "cutout_b.png"
+    if not cutout_a.exists() or not cutout_b.exists():
+        sys.exit("missing cutout_*.png — run extract_cutout.py first")
 
     # =================================================================
     # Panel A — uniform noise
     # =================================================================
-    add_picture(slide, robot_a, PA_X + 0.20, PY + 0.65, 1.10)
+    add_picture(slide, cutout_a, PA_X + 0.20, PY + 0.65, 1.10)
     add_text(slide, PA_X + 0.20, PY + 1.80, 1.10, 0.24, "Oracle",
              size=11, bold=True, font=SERIF)
 
@@ -305,7 +305,7 @@ def build():
     # =================================================================
     # Panel B — heterogeneous noise
     # =================================================================
-    add_picture(slide, robot_b, PB_X + 0.20, PY + 0.65, 1.10)
+    add_picture(slide, cutout_b, PB_X + 0.20, PY + 0.65, 1.10)
     add_text(slide, PB_X + 0.20, PY + 1.80, 1.10, 0.24, "Oracle",
              size=11, bold=True, font=SERIF)
 
@@ -385,7 +385,7 @@ def build():
                "italic": True, "font": SERIF}],
              size=11, align="center", anchor="top")
 
-    out = Path(__file__).parent / "noisy_oracle.pptx"
+    out = Path(__file__).parent / "figure.pptx"
     prs.save(str(out))
     print(f"saved: {out}")
     return out

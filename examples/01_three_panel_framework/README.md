@@ -1,10 +1,11 @@
-# Example 01 — SAAQ Framework (pure vector)
+# Example 01 — Three-Panel Method Framework (pure vector)
 
-3-panel framework figure for the *SAAQ* method, recreated entirely from
-PPT primitives.
+A 3-panel method framework figure recreated entirely from PPT primitives.
+Showcases causal-graph notation, an embedded mini-plot, and the full
+helper library that the other examples build on.
 
 <p align="center">
-  <img src="preview.png" width="780" alt="SAAQ Framework preview">
+  <img src="preview.png" width="780" alt="Three-panel framework preview">
 </p>
 
 ## What this example demonstrates
@@ -31,25 +32,25 @@ a new figure, start here.
 ## Run it
 
 ```bash
-python make_saaq_framework.py
+python build_figure.py
 ```
 
-Output: `saaq_framework.pptx` next to the script.
+Output: `figure.pptx` next to the script.
 
 Preview on macOS:
 
 ```bash
-qlmanage -t -s 1600 -o . saaq_framework.pptx
-open saaq_framework.pptx.png
+qlmanage -t -s 1600 -o . figure.pptx
+open figure.pptx.png
 ```
 
-Or just `open saaq_framework.pptx` to edit the slide directly in
+Or just `open figure.pptx` to edit the slide directly in
 PowerPoint / Keynote / WPS.
 
 ## Files
 
 | File | Description |
 |---|---|
-| `make_saaq_framework.py` | The generator script. ~700 lines, all self-contained. |
-| `saaq_framework.pptx` | The generated, editable PPTX. |
+| `build_figure.py` | The generator script. ~700 lines, all self-contained. |
+| `figure.pptx` | The generated, editable PPTX. |
 | `preview.png` | A QuickLook snapshot used in the project README. |

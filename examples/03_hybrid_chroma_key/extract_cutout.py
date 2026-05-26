@@ -1,10 +1,10 @@
 """
-extract_robot.py — chroma-key extraction of cartoon icons from a pastel
-background, producing transparent PNGs ready to embed into a .pptx via
-python-pptx's slide.shapes.add_picture(...).
+extract_cutout.py — chroma-key extraction of cartoon / icon / illustration
+elements from a near-uniform pastel background, producing transparent PNGs
+ready to embed into a .pptx via python-pptx's slide.shapes.add_picture(...).
 
-This script is the working example behind the *hybrid mode* of the
-figure-to-pptx skill. The same pipeline works for any cartoon / icon /
+This is the working example behind the *hybrid mode* of the
+figure-to-pptx workflow. The same pipeline works for any cartoon / icon /
 illustration drawn on a near-uniform pastel background:
 
     PIL crop ROI
@@ -27,11 +27,12 @@ illustration drawn on a near-uniform pastel background:
 
 USAGE
 -----
-    # Reproduce the bundled cutouts from your own copy of the SAAQ figure:
-    python extract_robot.py path/to/saaq_02_oracle_models.png
+    # Reproduce the bundled cutouts from your own copy of a source figure
+    # that contains two cartoons on a pastel background:
+    python extract_cutout.py path/to/your_source_figure.png
 
     # Or import the reusable API:
-    from extract_robot import chroma_key_cutout
+    from extract_cutout import chroma_key_cutout
     cutout = chroma_key_cutout(
         Image.open("src.png"),
         roi=(28, 115, 152, 245),
@@ -39,8 +40,8 @@ USAGE
         threshold=30,
     )
 
-Already-extracted PNGs (oracle_robot_a.png, oracle_robot_b.png) sit next to
-this file; you do not need to re-run extraction to try make_oracle.py.
+The two pre-extracted PNGs (cutout_a.png, cutout_b.png) ship next to this
+file; you do not need to re-run extraction to try build_figure.py.
 """
 
 from __future__ import annotations
@@ -137,21 +138,23 @@ def chroma_key_cutout(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Extract the two cartoon Oracle robots from the SAAQ "
-                    "noisy-oracle-models figure into transparent PNGs."
+        description="Extract two cartoon cutouts from a paired source figure "
+                    "into transparent PNGs (drives the bundled hybrid-mode "
+                    "example)."
     )
     parser.add_argument(
         "source",
         type=Path,
         nargs="?",
-        help="Path to the SAAQ noisy oracle source PNG (1024x571). "
+        help="Path to the source figure PNG (1024x571 expected for the "
+             "bundled ROI/bg coordinates; scale them for other sizes). "
              "If omitted, the script just prints usage info.",
     )
     parser.add_argument(
         "--outdir",
         type=Path,
         default=Path(__file__).parent,
-        help="Where to write oracle_robot_a.png / oracle_robot_b.png "
+        help="Where to write cutout_a.png / cutout_b.png "
              "(default: alongside this script).",
     )
     args = parser.parse_args()
@@ -163,30 +166,30 @@ def main():
     src = Image.open(args.source)
     print(f"source: {args.source}  size={src.size}")
 
-    out_a = args.outdir / "oracle_robot_a.png"
-    out_b = args.outdir / "oracle_robot_b.png"
+    out_a = args.outdir / "cutout_a.png"
+    out_b = args.outdir / "cutout_b.png"
 
-    print("extracting left-panel robot ...")
-    robot_a = chroma_key_cutout(
+    print("extracting left-panel cutout ...")
+    cutout_a = chroma_key_cutout(
         src,
         roi=(28, 115, 152, 245),
         bg_sample_box=(135, 120, 150, 135),
         threshold=30,
         feather_radius=0.6,
     )
-    robot_a.save(out_a)
-    print(f"  → {out_a}  {robot_a.size}")
+    cutout_a.save(out_a)
+    print(f"  → {out_a}  {cutout_a.size}")
 
-    print("extracting right-panel robot ...")
-    robot_b = chroma_key_cutout(
+    print("extracting right-panel cutout ...")
+    cutout_b = chroma_key_cutout(
         src,
         roi=(536, 120, 656, 250),
         bg_sample_box=(640, 125, 655, 140),
         threshold=30,
         feather_radius=0.6,
     )
-    robot_b.save(out_b)
-    print(f"  → {out_b}  {robot_b.size}")
+    cutout_b.save(out_b)
+    print(f"  → {out_b}  {cutout_b.size}")
 
 
 if __name__ == "__main__":

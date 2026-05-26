@@ -10,18 +10,18 @@
 [![python-pptx](https://img.shields.io/badge/built%20on-python--pptx-orange.svg)](https://python-pptx.readthedocs.io)
 
 <p align="center">
-  <img src="examples/03_noisy_oracle_hybrid/preview.png"
+  <img src="examples/03_hybrid_chroma_key/preview.png"
        width="780"
-       alt="Noisy Oracle Models — recreated as an editable .pptx with two
-            chroma-keyed robot icons embedded as transparent PNGs and
+       alt="Hybrid-mode figure — recreated as an editable .pptx with two
+            chroma-keyed cartoon icons embedded as transparent PNGs and
             everything else as native PPT shapes/text/connectors.">
 </p>
 
 <p align="center">
-  <em>Example 03 — <a href="examples/03_noisy_oracle_hybrid/">Noisy Oracle
-  Models for Causal Orientation</a>. Every node, hexagonal graph, arrow,
-  formula and label is a real PPT shape; only the two cartoon robots are
-  embedded PNGs (auto-extracted by chroma-key from the source figure).</em>
+  <em>Example 03 — <a href="examples/03_hybrid_chroma_key/">Hybrid Mode:
+  Chroma-Key + Vector</a>. Every node, hexagonal graph, arrow, formula
+  and label is a real PPT shape; only the two cartoon icons are embedded
+  PNGs (auto-extracted by chroma-key from the source figure).</em>
 </p>
 
 ---
@@ -61,9 +61,9 @@ PowerPoint element that any coauthor can edit in WPS, Keynote or PowerPoint
   reviewable, variants are branches, "swap two panels" is a function call.
 - **🟢 Fast iteration loop.** Edit Python → run script (< 1 s) → QuickLook
   preview (< 1 s) → tweak. No CAD muscle memory required.
-- **🟢 Mixed vector + bitmap mode.** Got a cartoon robot or hand-drawn icon
-  in the source figure you'd rather not redraw? Use the bundled
-  [`chroma_key_cutout`](examples/03_noisy_oracle_hybrid/extract_robot.py)
+- **🟢 Mixed vector + bitmap mode.** Got a cartoon or hand-drawn icon in
+  the source figure you'd rather not redraw? Use the bundled
+  [`chroma_key_cutout`](examples/03_hybrid_chroma_key/extract_cutout.py)
   helper to lift it to a transparent PNG in < 1 s, then `add_picture()` it
   into your slide alongside the vector shapes.
 - **🟢 Math with sub/superscripts that PowerPoint actually understands.**
@@ -114,9 +114,9 @@ lxml>=4.9
 Build all three example figures:
 
 ```bash
-python examples/01_saaq_framework/make_saaq_framework.py
-python examples/02_cip_framework/make_cip.py
-python examples/03_noisy_oracle_hybrid/make_oracle.py
+python examples/01_three_panel_framework/build_figure.py
+python examples/02_method_with_icons/build_figure.py
+python examples/03_hybrid_chroma_key/build_figure.py
 ```
 
 Open any of the resulting `.pptx` files in PowerPoint / WPS / Keynote and
@@ -125,13 +125,13 @@ recolour, move, group, or copy out to your slide deck.
 
 ## Examples
 
-### 1 · SAAQ Framework — pure vector, 3-panel method figure
+### 1 · Three-Panel Method Framework — pure vector
 
-[`examples/01_saaq_framework/`](examples/01_saaq_framework/)
+[`examples/01_three_panel_framework/`](examples/01_three_panel_framework/)
 
 <p align="center">
-  <img src="examples/01_saaq_framework/preview.png" width="780"
-       alt="SAAQ Framework preview">
+  <img src="examples/01_three_panel_framework/preview.png" width="780"
+       alt="Three-panel method framework preview">
 </p>
 
 3 panels (CPDAG / score & SPRT / propagation), a half-dozen edge styles
@@ -140,13 +140,13 @@ embedded mini-plot with thresholds, and a dozen italic-with-subscript
 labels. Single ~700-line script. **This is the cleanest example of every
 helper function in the library** — copy it as a starting point.
 
-### 2 · CIP Framework — complex 4-panel with custom icons and a scatter plot
+### 2 · Multi-Panel Method Figure with Custom Icons
 
-[`examples/02_cip_framework/`](examples/02_cip_framework/)
+[`examples/02_method_with_icons/`](examples/02_method_with_icons/)
 
 <p align="center">
-  <img src="examples/02_cip_framework/preview.png" width="780"
-       alt="CIP Framework preview">
+  <img src="examples/02_method_with_icons/preview.png" width="780"
+       alt="Multi-panel method figure preview">
 </p>
 
 Adds three custom mini-icons drawn from PPT primitives (a pendulum, a
@@ -155,34 +155,33 @@ with triangular colored regions, and norm/superscript heavy formulas
 (`h^(k)_l`, `‖·‖_F`). Demonstrates that quite ornate figures are within
 reach without ever leaving Python.
 
-### 3 · Noisy Oracle Models — **hybrid mode (chroma-key + vector)** ★
+### 3 · Hybrid Mode — **chroma-key + vector** ★
 
-[`examples/03_noisy_oracle_hybrid/`](examples/03_noisy_oracle_hybrid/)
+[`examples/03_hybrid_chroma_key/`](examples/03_hybrid_chroma_key/)
 
 <p align="center">
-  <img src="examples/03_noisy_oracle_hybrid/preview.png" width="780"
-       alt="Noisy Oracle Models preview">
+  <img src="examples/03_hybrid_chroma_key/preview.png" width="780"
+       alt="Hybrid-mode figure preview">
 </p>
 
-The flagship demo. The source figure for the *Noisy Oracle Models for
-Causal Orientation* method has two hand-drawn cartoon robots that would
-take an hour each to vectorise by hand. So we don't:
+The flagship demo. The source figure has two hand-drawn cartoon icons
+that would take an hour each to vectorise by hand. So we don't:
 
-1. [`extract_robot.py`](examples/03_noisy_oracle_hybrid/extract_robot.py)
-   chroma-keys both robots out of the source figure (PIL ⊕ NumPy ⊕ SciPy
-   connected-component cleanup) into two crisp transparent PNGs.
-2. [`make_oracle.py`](examples/03_noisy_oracle_hybrid/make_oracle.py)
+1. [`extract_cutout.py`](examples/03_hybrid_chroma_key/extract_cutout.py)
+   chroma-keys both cartoons out of the source figure (PIL ⊕ NumPy ⊕
+   SciPy connected-component cleanup) into two crisp transparent PNGs.
+2. [`build_figure.py`](examples/03_hybrid_chroma_key/build_figure.py)
    builds the two panels — hexagonal causal graphs, arrows, ε-formulas,
    colored edge highlights, headers — as native PPT shapes, then
-   `slide.shapes.add_picture()` drops the two robot cutouts into the
-   right spots.
+   `slide.shapes.add_picture()` drops the two cutouts into the right
+   spots.
 
 Result: a `.pptx` where every node, edge, label, and equation is
-selectable and editable; only the two cartoon robots are PNGs (and even
-those are independently positionable / scalable).
+selectable and editable; only the two cartoons are PNGs (and even those
+are independently positionable / scalable).
 
 > **Both pre-extracted PNGs ship in this repo** — you can re-run
-> `make_oracle.py` immediately without owning the source figure.
+> `build_figure.py` immediately without owning the source figure.
 
 ## The hybrid-mode pipeline in one diagram
 
@@ -251,7 +250,7 @@ Even without an agent, the human workflow is short:
    primitives that can express it (read [SKILL.md](SKILL.md) §"Step 1").
 2. **Plan coordinates** in inches at the top of your script — panel
    bounding boxes first, then node centres relative to panel.
-3. **Copy `examples/01_saaq_framework/make_saaq_framework.py`** as a
+3. **Copy `examples/01_three_panel_framework/build_figure.py`** as a
    template. It contains every helper (`add_panel`, `add_node`,
    `add_edge`, `add_text`, `add_runs`, `_set_arrow`, `_set_dash`,
    `_set_baseline`, …).
@@ -262,7 +261,7 @@ Even without an agent, the human workflow is short:
    right; pixel-perfect not required because the user will tweak in
    PowerPoint.
 7. **(Optional)** Got a cartoon/icon in the source? Add a chroma-key
-   step using `extract_robot.py` as a template.
+   step using `extract_cutout.py` as a template.
 
 ## FAQ
 
@@ -299,7 +298,7 @@ tune?**
 | Stray text/border fragments survive | keep `keep_largest_component=True` (the default) |
 
 See the docstring of `chroma_key_cutout()` in
-[`extract_robot.py`](examples/03_noisy_oracle_hybrid/extract_robot.py) for
+[`extract_cutout.py`](examples/03_hybrid_chroma_key/extract_cutout.py) for
 the full API.
 
 ## Contributing

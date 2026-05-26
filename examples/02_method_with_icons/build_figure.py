@@ -1,16 +1,16 @@
 """
-Recreate the "CIP: A Layer-wise Diagnostic Framework for VLMs" figure as
-an editable .pptx using python-pptx.
+Build a 4-panel method figure (with custom vector icons and an embedded
+scatter plot) as an editable .pptx using python-pptx.
 
 Layout (16:9 slide):
 - Title bar
-- 4 panels: (1) Input — pink, (2) VLM Backbone — blue,
-            (3) CIP Probe — purple, (4) Diagnosis — green
+- 4 panels: (1) Input — pink, (2) Backbone — blue,
+            (3) Probe — purple, (4) Diagnosis — green
 - Inter-panel arrows: "feed (image, question)" / "extract h_l" / "compute (VS, FE)"
 - Bottom italic caption
 
 Run:
-    python make_cip_pptx.py
+    python build_figure.py
 """
 
 from __future__ import annotations
@@ -70,7 +70,7 @@ SERIF = "Cambria"
 SANS = "Calibri"
 
 
-# --- OOXML helpers (copied verbatim from saaq example) ---------------------
+# --- OOXML helpers (copied verbatim from example 01) -----------------------
 def _ln(line_shape):
     spPr = line_shape._element.spPr
     ln = spPr.find(qn("a:ln"))
@@ -865,7 +865,7 @@ def build():
                "italic": True, "font": SERIF}],
              size=10, align="center", anchor="top")
 
-    out = Path(__file__).parent / "cip_method.pptx"
+    out = Path(__file__).parent / "figure.pptx"
     prs.save(str(out))
     print(f"saved: {out}")
     return out
