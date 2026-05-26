@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+.venv/
+venv/
+env/
+
+.DS_Store
+.idea/
+.vscode/
+
+build/
+dist/
+*.egg-info/
+
+# Keep example PPTX outputs + preview PNGs committed, but ignore stray
+# QuickLook artefacts produced in the repo root.
+/*.pptx.png
+/*.tmp
